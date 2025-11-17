@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interactive Navigation Menu</title>
+<style>
+body {
+margin: 0;
+padding: 0;
+font-family: Elephant, sans-serif;
+height: 2000px;
+}
+/* Navigation bar */
+nav {
+position: fixed;
+top: 0;
+left:0;
+width: 100%;
+padding: 15px 20px;
+background-color: rgba(0, 0, 0, 0.6);
+display: flex;
+justify-content: center;
+gap: 40px;
+transition: background-color 0.3s ease, box-shadow 0.3s ease;
+z-index: 1000;
+}
+/* Menu items */
+nav a {
+color: white;
+text-decoration: none;
+font-size: 18px;
+transition: color 0.3s ease, transform 0.3s ease;
+}
+/* Hover effect */
+nav a:hover {
+color: blue;
+transform: scale(1.1);
+}
+/* Scroll effect */
+.scrolled {
+background-color: black !important;
+box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+#navbar a{
+margin-right:40px;
+}
+#navbar a:last-child{
+margin-left:0;
+}
+</style>
+</head>
+<body>
+<nav id="navbar">
+<ul>
+<a href="#home">Home</a>
+<a href="#about">About</a> 
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</ul> 
+</nav>
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+if (window.scrollY > 50) {
+navbar.classList.add('scrolled');
+} else {
+navbar.classList.remove('scrolled');
+}
+});
+</script>
+</body>
+</html>
